@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<main>
+  <h1>Přidat čtyřkolku</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/atvs" method="POST" enctype="multipart/form-data">
+    <label>Značka *</label>
+    <input type="text" name="znacka" required placeholder="např. Yamaha">
+    <label>Model *</label>
+    <input type="text" name="model" required placeholder="např. Grizzly 700">
+    <label>Výkon (kW) *</label>
+    <input type="number" name="vykon" required min="1" placeholder="např. 35">
+    <label>Objem motoru (ccm)</label>
+    <input type="number" name="objem" placeholder="např. 686">
+    <label>Rok výroby</label>
+    <input type="number" name="rok" min="1990" max="2030" placeholder="např. 2023">
+    <label>Popis</label>
+    <textarea name="popis" rows="4" placeholder="Krátký popis..."></textarea>
+    <label>Obrázek (jpg, png, webp – max 5 MB)</label>
+    <input type="file" name="obrazek" accept="image/*">
+    <br><br>
+    <button type="submit" class="btn">Uložit</button>
+    <a href="/atvs" class="btn btn-secondary">Zrušit</a>
+  </form>
+</main>
+<%- include('../partials/footer') %>

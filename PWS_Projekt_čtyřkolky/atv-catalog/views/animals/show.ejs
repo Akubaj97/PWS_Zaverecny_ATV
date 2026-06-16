@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<main>
+  <a href="/atvs">&larr; Zpět</a>
+  <h1><%= atv.znacka %> <%= atv.model %></h1>
+  <% if (atv.obrazek) { %>
+    <img src="/uploads/<%= atv.obrazek %>" alt="<%= atv.model %>" class="detail-img">
+  <% } %>
+  <table>
+    <tr><th>Výkon</th><td><%= atv.vykon %> kW</td></tr>
+    <% if (atv.objem) { %><tr><th>Objem</th><td><%= atv.objem %> ccm</td></tr><% } %>
+    <% if (atv.rok) { %><tr><th>Rok</th><td><%= atv.rok %></td></tr><% } %>
+    <% if (atv.popis) { %><tr><th>Popis</th><td><%= atv.popis %></td></tr><% } %>
+  </table>
+  <div class="actions">
+    <a href="/atvs/<%= atv._id %>/edit" class="btn">Upravit</a>
+    <form action="/atvs/<%= atv._id %>?_method=DELETE" method="POST" style="display:inline">
+      <button class="btn btn-danger" onclick="return confirm('Opravdu smazat?')">Smazat</button>
+    </form>
+  </div>
+</main>
+<%- include('../partials/footer') %>

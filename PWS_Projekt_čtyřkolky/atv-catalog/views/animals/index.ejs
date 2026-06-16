@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<main>
+  <h1>Katalog čtyřkolek</h1>
+  <% if (atvs.length === 0) { %>
+    <p>Zatím žádné čtyřkolky. <a href="/atvs/new">Přidat první</a>.</p>
+  <% } else { %>
+    <div class="grid">
+      <% atvs.forEach(atv => { %>
+        <div class="card">
+          <% if (atv.obrazek) { %>
+            <img src="/uploads/<%= atv.obrazek %>" alt="<%= atv.model %>">
+          <% } else { %>
+            <div class="no-image">Bez obrázku</div>
+          <% } %>
+          <div class="card-body">
+            <h2><%= atv.znacka %> <%= atv.model %></h2>
+            <p>⚡ <strong><%= atv.vykon %> kW</strong></p>
+            <% if (atv.objem) { %><p>🔧 <%= atv.objem %> ccm</p><% } %>
+            <% if (atv.rok) { %><p>📅 <%= atv.rok %></p><% } %>
+            <a href="/atvs/<%= atv._id %>" class="btn">Detail</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>
